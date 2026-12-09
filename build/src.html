@@ -187,6 +187,38 @@
     .m-card .sig { margin-top: 1.2rem; font-style: italic; color: var(--muted); }
     .m-close { float: right; border: 1px solid var(--border); background: transparent; border-radius: 10px; width: 34px; height: 34px; cursor: pointer; font-size: 1rem; }
 
+    /* ── Rotation handle, grid, guides ─────────────────────── */
+    .h-rot { left: calc(50% - 11px); top: -40px; background: #fff; border-color: var(--accent); color: var(--accent); cursor: grab; font-size: 14px; }
+    .h-rot::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 16px; background: var(--accent); transform: translateX(-50%); }
+    .gridlayer, .guidelayer { position: absolute; inset: 0; pointer-events: none; }
+    .page:not(.grid-on) .gridlayer { background: none !important; }
+    .cline { position: absolute; background: rgba(14,165,233,.7); display: none; }
+    .center-on .cline { display: block; }
+    .cline.v { left: 50%; top: 0; bottom: 0; width: 1px; } .cline.h { top: 50%; left: 0; right: 0; height: 1px; }
+    .guide { position: absolute; background: #ff2d95; pointer-events: auto; }
+    .guide.gx { top: 0; bottom: 0; width: 1px; cursor: ew-resize; } .guide.gy { left: 0; right: 0; height: 1px; cursor: ns-resize; }
+    .guide::before { content: ''; position: absolute; inset: -6px; }
+    .guide:hover, .guide.drag { background: #ff79bd; box-shadow: 0 0 0 1px rgba(255,45,149,.35); }
+    .page.draw-mode .guide { pointer-events: none; }
+    .pg-size { font-size: .66rem; color: var(--muted); border: 1px solid var(--border); border-radius: 99px; padding: .1rem .45rem; margin-left: .4rem; }
+    .pop { position: fixed; z-index: 60; width: 290px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: .9rem; box-shadow: 0 20px 50px rgba(0,0,0,.55); display: flex; flex-direction: column; gap: .65rem; }
+    .pop-row { display: flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--muted); flex-wrap: wrap; }
+    .pop-row input[type=number] { width: 64px; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: .35rem .45rem; font: inherit; font-size: .8rem; }
+    .tool.on { color: var(--success); } .tool.on svg { color: var(--success); }
+    .modal-bg { position: fixed; inset: 0; z-index: 95; background: rgba(5,6,10,.75); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-bg.show { display: flex; }
+    .ps-card { max-width: 460px; }
+    .ps-field { display: flex; flex-direction: column; gap: .35rem; margin-top: .9rem; }
+    .ps-field > label { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent2); }
+    .ps-field select, .ps-field input[type=number] { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: .55rem .6rem; font: inherit; font-size: .88rem; }
+    .ps-field input[type=number] { width: 90px; }
+    .seg { display: flex; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
+    .seg button { flex: 1; border: 0; background: transparent; border-radius: 8px; padding: .5rem .4rem; font-size: .78rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .seg button.on { background: var(--accent); color: #fff; }
+    .ps-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.3rem; }
+    .ps-preview { display: flex; align-items: center; justify-content: center; height: 110px; margin-top: .9rem; }
+    .ps-preview div { background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.5); border-radius: 2px; transition: width .2s, height .2s; }
+
     /* ── Image editor ───────────────────────────────────────── */
     #imged { position: fixed; inset: 0; z-index: 96; background: rgba(5,6,10,.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: max(.6rem, env(safe-area-inset-top)) .6rem max(.6rem, env(safe-area-inset-bottom)); }
     #imged.show { display: flex; }
@@ -282,6 +314,9 @@
     <button class="tool" data-tool="rect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/></svg><span data-i18n="tRect">Kutu</span></button>
     <button class="tool" data-tool="white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16l10-10 7 7-6.5 6.5"/><path d="M6.5 12.5l5 5"/></svg><span data-i18n="tWhite">Beyazlat</span></button>
     <span class="tsep"></span>
+    <button class="tool" id="btn-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span data-i18n="tGrid">Izgara</span></button>
+    <button class="tool" id="btn-pagesetup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg><span data-i18n="tPage">Sayfa Düzeni</span></button>
+    <span class="tsep"></span>
     <button class="tool" id="btn-undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span data-i18n="undo">Geri Al</span></button>
     <button class="tool" id="btn-redo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg><span data-i18n="redo">Yinele</span></button>
     <span class="tsep"></span>
@@ -302,6 +337,7 @@
     <span class="sb-group" data-show="opacity"><span data-i18n="opacity">Opaklık</span><input type="range" id="sb-opacity" min="0.1" max="1" step="0.05" value="1" /></span>
     <span class="sb-group" data-show="image"><button class="sb-btn accent" id="sb-imgedit" data-i18n="imgEdit">🎨 Resmi Düzenle</button><button class="sb-btn" id="sb-imgrep" data-i18n="imgReplace">Değiştir</button>
       <span data-i18n="widthMm">G</span><input type="number" id="sb-w" min="1" step="0.5" /><span data-i18n="heightMm">Y</span><input type="number" id="sb-h" min="1" step="0.5" /><span>mm</span></span>
+    <span class="sb-group" data-show="angle"><span data-i18n="angle">Açı</span><input type="number" id="sb-ang" min="-180" max="180" step="1" value="0" /><span>°</span><button class="sb-btn" id="sb-ang0" title="0°">0°</button></span>
     <span class="sb-group" data-show="sel"><button class="sb-btn" id="sb-dup" data-i18n="duplicate">Çoğalt</button><button class="sb-btn danger" id="sb-del" data-i18n="delete">Sil</button></span>
     <span id="hint-inline"></span>
   </div>
@@ -346,6 +382,35 @@
   <div class="m-card">
     <button class="m-close" id="m-close" aria-label="Close">✕</button>
     <div id="m-body"></div>
+  </div>
+</div>
+
+<div id="grid-pop" class="pop" hidden>
+  <label class="ie-check"><input type="checkbox" id="g-show" /><span data-i18n="gShow">Izgarayı göster</span></label>
+  <div class="pop-row"><span data-i18n="gSpacing">Aralık</span><input type="number" id="g-mm" min="1" max="100" step="1" value="10" /><span>mm</span></div>
+  <label class="ie-check"><input type="checkbox" id="g-snap" checked /><span data-i18n="gSnap">Izgaraya yapıştır</span></label>
+  <label class="ie-check"><input type="checkbox" id="g-center" /><span data-i18n="gCenter">Sayfa orta çizgilerini göster</span></label>
+  <div class="ie-sec" data-i18n="gGuides">Kılavuzlar</div>
+  <div class="pop-row"><button class="sb-btn" id="g-addh" data-i18n="gAddH">+ Yatay</button><button class="sb-btn" id="g-addv" data-i18n="gAddV">+ Dikey</button><button class="sb-btn danger" id="g-clear" data-i18n="gClear">Temizle</button></div>
+  <label class="ie-check"><input type="checkbox" id="g-snapguides" checked /><span data-i18n="gSnapGuides">Kılavuzlara ve kenarlara yapıştır</span></label>
+  <p class="ie-note" data-i18n="gNote">Kılavuzu sürükleyerek taşıyın, sayfanın dışına bırakarak silin. Sürüklerken Alt tuşu yapıştırmayı geçici kapatır.</p>
+</div>
+
+<div id="pagesetup" class="modal-bg" role="dialog" aria-modal="true">
+  <div class="m-card ps-card">
+    <button class="m-close" id="ps-close" aria-label="Close">✕</button>
+    <h2 data-i18n="psTitle">Sayfa Düzeni</h2>
+    <p class="ie-note" id="ps-cur"></p>
+    <div class="ps-field"><label data-i18n="psScope">Uygula</label><div class="seg" id="ps-scope"><button data-v="one" class="on" data-i18n="psOne">Bu sayfa</button><button data-v="all" data-i18n="psAll">Tüm sayfalar</button></div></div>
+    <div class="ps-field"><label data-i18n="psSize">Boyut</label>
+      <select id="ps-size"><option value="orig" data-i18n="psOrig">Mevcut boyut</option><option value="A3">A3 · 297 × 420 mm</option><option value="A4">A4 · 210 × 297 mm</option><option value="A5">A5 · 148 × 210 mm</option><option value="B5">B5 · 176 × 250 mm</option><option value="Letter">Letter · 216 × 279 mm</option><option value="Legal">Legal · 216 × 356 mm</option><option value="custom" data-i18n="psCustom">Özel…</option></select>
+    </div>
+    <div class="ps-field" id="ps-custom" hidden><div class="pop-row"><span data-i18n="widthMm">G</span><input type="number" id="ps-w" min="20" max="5000" step="1" value="210" /><span>×</span><span data-i18n="heightMm">Y</span><input type="number" id="ps-h" min="20" max="5000" step="1" value="297" /><span>mm</span></div></div>
+    <div class="ps-field"><label data-i18n="psOrient">Yön</label><div class="seg" id="ps-orient"><button data-v="keep" class="on" data-i18n="psKeep">Olduğu gibi</button><button data-v="portrait" data-i18n="psPortrait">Dikey</button><button data-v="landscape" data-i18n="psLandscape">Yatay</button></div></div>
+    <div class="ps-field"><label data-i18n="psContent">İçerik</label><div class="seg" id="ps-fit"><button data-v="fit" class="on" data-i18n="psFit">Sığdır (ölçekle)</button><button data-v="center" data-i18n="psCenter">Ölçekleme, ortala</button></div></div>
+    <div class="ps-preview"><div id="ps-prev"></div></div>
+    <div class="ps-field"><label data-i18n="psRotate">Döndür</label><div class="pop-row"><button class="btn" id="ps-rotl" data-i18n="psRotL">⟲ 90° sola</button><button class="btn" id="ps-rotr" data-i18n="psRotR">⟳ 90° sağa</button></div></div>
+    <div class="ps-actions"><button class="btn" id="ps-cancel" data-i18n="ieCancel">İptal</button><button class="btn btn-primary" id="ps-apply" data-i18n="psApply">Boyutu Uygula</button></div>
   </div>
 </div>
 
@@ -411,6 +476,11 @@ const LH = 1.2; // line-height used both on screen and in the PDF
 /* ── i18n ───────────────────────────────────────────────────────── */
 const I18N = {
   tr: {
+    tGrid: 'Izgara', tPage: 'Sayfa Düzeni', angle: 'Açı', rotL: '90° sola',
+    gShow: 'Izgarayı göster', gSpacing: 'Aralık', gSnap: 'Izgaraya yapıştır', gCenter: 'Sayfa orta çizgilerini göster', gGuides: 'Kılavuzlar', gAddH: '+ Yatay', gAddV: '+ Dikey', gClear: 'Temizle', gSnapGuides: 'Kılavuzlara ve kenarlara yapıştır',
+    gNote: 'Kılavuzu sürükleyerek taşıyın, sayfanın dışına bırakarak silin. Sürüklerken Alt tuşu yapıştırmayı geçici kapatır.',
+    psTitle: 'Sayfa Düzeni', psScope: 'Uygula', psOne: 'Bu sayfa', psAll: 'Tüm sayfalar', psSize: 'Boyut', psOrig: 'Mevcut boyut', psCustom: 'Özel…', psOrient: 'Yön', psKeep: 'Olduğu gibi', psPortrait: 'Dikey', psLandscape: 'Yatay',
+    psContent: 'İçerik', psFit: 'Sığdır (ölçekle)', psCenter: 'Ölçekleme, ortala', psRotate: 'Döndür', psRotL: '⟲ 90° sola', psRotR: '⟳ 90° sağa', psApply: 'Boyutu Uygula', psCur: 'Sayfa {n}: {size}', psWorking: 'Sayfalar yeniden boyutlanıyor…',
     imgEdit: '🎨 Resmi Düzenle', imgReplace: 'Değiştir', widthMm: 'G', heightMm: 'Y',
     ieTitle: 'Resim Düzenle', ieReset: 'Sıfırla', ieCancel: 'İptal', ieApply: 'Uygula', ieCrop: 'Kırp', ieCropDone: 'Bitti',
     ieFlipH: 'Yatay', ieFlipV: 'Dikey', ieAngle: 'Açı', ieAdjust: 'Ayarlar', ieBright: 'Parlaklık', ieContrast: 'Kontrast', ieSat: 'Doygunluk',
@@ -432,7 +502,7 @@ const I18N = {
     statusIdle: "🔒 Tüm işlemler tarayıcınızın RAM'inde · Sunucu yok · Hesap yok",
     sibling: '↗ Kardeş proje: OneFile Merger',
     rotate: 'Döndür', delPage: 'Sayfayı sil', restore: 'Geri getir', pageDeleted: 'Bu sayfa kayıtta çıkarılacak',
-    hselect: 'Nesneye dokunup sürükleyin · seçili metne tekrar dokunarak yazın',
+    hselect: 'Sürükleyerek taşıyın · üstteki yuvarlak tutamaçla döndürün · seçili metne tekrar dokunarak yazın',
     hedittext: 'Değiştirmek istediğiniz yazıya veya resme dokunun',
     htext: 'Metin eklemek istediğiniz yere dokunun',
     hdraw: 'Parmağınız ya da farenizle çizin / imza atın',
@@ -469,6 +539,11 @@ const I18N = {
       <p class="sig">İsyankar bir ruhla, insanlık için kodlandı — A. Özcan</p>`
   },
   en: {
+    tGrid: 'Grid', tPage: 'Page Setup', angle: 'Angle', rotL: '90° left',
+    gShow: 'Show grid', gSpacing: 'Spacing', gSnap: 'Snap to grid', gCenter: 'Show page center lines', gGuides: 'Guides', gAddH: '+ Horizontal', gAddV: '+ Vertical', gClear: 'Clear', gSnapGuides: 'Snap to guides and edges',
+    gNote: 'Drag a guide to move it, drop it outside the page to delete it. Hold Alt while dragging to disable snapping.',
+    psTitle: 'Page Setup', psScope: 'Apply to', psOne: 'This page', psAll: 'All pages', psSize: 'Size', psOrig: 'Current size', psCustom: 'Custom…', psOrient: 'Orientation', psKeep: 'As is', psPortrait: 'Portrait', psLandscape: 'Landscape',
+    psContent: 'Content', psFit: 'Fit (scale)', psCenter: 'No scaling, center', psRotate: 'Rotate', psRotL: '⟲ 90° left', psRotR: '⟳ 90° right', psApply: 'Apply Size', psCur: 'Page {n}: {size}', psWorking: 'Resizing pages…',
     imgEdit: '🎨 Edit Image', imgReplace: 'Replace', widthMm: 'W', heightMm: 'H',
     ieTitle: 'Edit Image', ieReset: 'Reset', ieCancel: 'Cancel', ieApply: 'Apply', ieCrop: 'Crop', ieCropDone: 'Done',
     ieFlipH: 'Flip H', ieFlipV: 'Flip V', ieAngle: 'Angle', ieAdjust: 'Adjust', ieBright: 'Brightness', ieContrast: 'Contrast', ieSat: 'Saturation',
@@ -490,7 +565,7 @@ const I18N = {
     statusIdle: '🔒 Everything runs in your browser\'s RAM · No server · No account',
     sibling: '↗ Sibling project: OneFile Merger',
     rotate: 'Rotate', delPage: 'Delete page', restore: 'Restore', pageDeleted: 'This page will be removed on save',
-    hselect: 'Tap & drag objects · tap a selected text again to type',
+    hselect: 'Drag to move · turn the round top handle to rotate · tap a selected text again to type',
     hedittext: 'Tap the text or image you want to change',
     htext: 'Tap where you want to add text',
     hdraw: 'Draw or sign with your finger or mouse',
@@ -620,7 +695,7 @@ async function openPdf(bytes, name) {
   try {
     const doc = await loadPdfJs(bytes);
     if (S.doc) S.doc.destroy();
-    S.doc = doc; S.bytes = bytes; S.name = name || 'document.pdf';
+    S.doc = doc; S.bytes = bytes; S.name = name || 'document.pdf'; S.baseId = 'b0'; S.bases = { b0: bytes };
     S.pages = [];
     for (let i = 0; i < doc.numPages; i++) {
       const pg = await doc.getPage(i + 1);
@@ -653,15 +728,17 @@ function buildPages() {
   S.pages.forEach((p, i) => {
     const w = document.createElement('div'); w.className = 'page-wrap'; w.dataset.i = i;
     w.innerHTML = `
-      <div class="page-bar"><span class="pg-num">${i + 1} / ${n}</span>
+      <div class="page-bar"><span class="pg-num">${i + 1} / ${n}<span class="pg-size"></span></span>
+        <button data-act="rotl" title="${t('rotL')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
         <button data-act="rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span>${t('rotate')}</span></button>
         <button data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span>${t('delPage')}</span></button>
       </div>
-      <div class="page"><canvas></canvas><div class="textlayer"></div><div class="overlay"></div>
+      <div class="page"><canvas></canvas><div class="gridlayer"><div class="cline v"></div><div class="cline h"></div></div><div class="guidelayer"></div><div class="textlayer"></div><div class="overlay"></div>
         <div class="deleted-mask"><span class="dm-text">${t('pageDeleted')}</span><button class="btn" data-act="restore">${t('restore')}</button></div>
       </div>`;
     p.wrap = w; p.pageEl = w.querySelector('.page'); p.canvas = w.querySelector('canvas');
     p.textlayer = w.querySelector('.textlayer'); p.overlay = w.querySelector('.overlay');
+    p.gridEl = w.querySelector('.gridlayer'); p.guideEl = w.querySelector('.guidelayer');
     p.ctx = p.canvas.getContext('2d', { willReadFrequently: true });
     pagesEl.appendChild(w); io.observe(w);
   });
@@ -675,7 +752,8 @@ function layoutPage(p) {
   p.wrap.classList.toggle('deleted', p.deleted);
   p.rendered = false; p.textlayer.innerHTML = '';
   if (p.visible) renderCanvas(p);
-  renderObjs(p);
+  renderObjs(p); renderGrid(p); renderGuides(p);
+  p.wrap.querySelector('.pg-size').textContent = pageSizeLabel(p);
 }
 function layoutAll() { S.pages.forEach(layoutPage); $('#zoom-val').textContent = Math.round(S.zoom * 100) + '%'; applyToolClasses(); }
 
@@ -837,6 +915,7 @@ function refreshSelectionUI() {
     if (o.type !== 'path' && S.editing !== o.id) {
       const del = document.createElement('div'); del.className = 'handle h-del'; del.textContent = '×'; el.appendChild(del);
       const res = document.createElement('div'); res.className = 'handle h-res'; el.appendChild(res);
+      const rot = document.createElement('div'); rot.className = 'handle h-rot'; rot.textContent = '↻'; el.appendChild(rot);
     }
   }
   syncStylebar();
@@ -872,10 +951,12 @@ function startEditing(o, fresh) {
 function commitEditing() { if (S.editing) { const el = elOf(objById(S.editing)); if (el) el.blur(); } }
 
 /* ── History ────────────────────────────────────────────────────── */
-function snap() { return JSON.stringify({ objs: S.objs, pages: S.pages.map(p => [p.rot, p.deleted]) }); }
+function snap(objs) { return JSON.stringify({ objs: objs || S.objs, pages: S.pages.map(p => [p.rot, p.deleted]), base: S.baseId }); }
 function pushHistory() { S.history.push(snap()); if (S.history.length > 150) S.history.shift(); S.future = []; updUndo(); }
-function restore(str) {
-  const d = JSON.parse(str); S.objs = d.objs; S.selected = null;
+async function restore(str) {
+  const d = JSON.parse(str);
+  if (d.base && d.base !== S.baseId && S.bases[d.base]) { loading(true, t('psWorking')); try { await setBase(S.bases[d.base], d.base); } finally { loading(false); } }
+  S.objs = d.objs; S.selected = null;
   d.pages.forEach(([rot, del], i) => { const p = S.pages[i]; const changed = p.rot !== rot; p.rot = rot; p.deleted = del; if (changed) layoutPage(p); else { p.wrap.classList.toggle('deleted', del); } });
   S.pages.forEach(p => { renderObjs(p); if (S.tool === 'edittext' && p.rendered) buildTextLayer(p); });
   markDirty(); updUndo();
@@ -912,12 +993,13 @@ function ctxKind() {
 }
 function syncStylebar() {
   const k = ctxKind(), o = objById(S.selected);
-  const show = { text: k === 'text', color: k && k !== 'image', stroke: k === 'ink' || k === 'rect', opacity: ['hl', 'rect', 'ink', 'image'].includes(k), sel: !!o, image: !!o && o.type === 'image' };
+  const show = { text: k === 'text', color: k && k !== 'image', stroke: k === 'ink' || k === 'rect', opacity: ['hl', 'rect', 'ink', 'image'].includes(k), sel: !!o, image: !!o && o.type === 'image', angle: !!o && o.type !== 'path' };
   document.querySelectorAll('#stylebar [data-show]').forEach(g => g.hidden = !show[g.dataset.show]);
   if (k === 'text' && document.activeElement !== $('#sb-size')) { $('#sb-font').value = o ? o.font : S.style.font; $('#sb-size').value = o ? o.size : S.style.size; $('#sb-bold').classList.toggle('on', o ? o.bold : S.style.bold); }
   if (show.color) $('#sb-color').value = o ? o.color : S.style.color[k];
   if (show.stroke) $('#sb-stroke').value = o ? (o.type === 'path' ? o.width : o.stroke) : S.style.stroke[k];
   if (show.opacity) $('#sb-opacity').value = o ? (o.opacity ?? 1) : (S.style.opacity[k] ?? 1);
+  if (show.angle && document.activeElement !== $('#sb-ang')) $('#sb-ang').value = Math.round(dispAngle(o, S.pages[o.page].vp) * 10) / 10;
   if (show.image) { const ae = document.activeElement; if (ae !== $('#sb-w')) $('#sb-w').value = +(o.w * MM).toFixed(1); if (ae !== $('#sb-h')) $('#sb-h').value = +(o.h * MM).toFixed(1); }
 }
 let styleHist = false;
@@ -945,6 +1027,10 @@ function initStylebar() {
     const v = parseFloat(e.target.value) / MM; if (!(v > 0)) return;
     applyStyle(o => { if (o.type !== 'image') return; const [cx, cy] = [o.w, o.h]; const r = cy / cx; if (axis === 'w') { o.w = v; o.h = v * r; } else { o.h = v; o.w = v / r; } });
   };
+  $('#sb-ang').addEventListener('focus', () => styleHist = false);
+  $('#sb-ang').addEventListener('blur', () => syncStylebar());
+  $('#sb-ang').oninput = e => { const v = parseFloat(e.target.value); if (!isFinite(v)) return; applyStyle(o => setDispAngle(o, v)); };
+  $('#sb-ang0').onclick = () => { styleHist = false; applyStyle(o => setDispAngle(o, 0)); styleHist = false; syncStylebar(); };
   $('#sb-w').oninput = sizeIn('w'); $('#sb-h').oninput = sizeIn('h');
   ['#sb-w', '#sb-h'].forEach(sel => { $(sel).addEventListener('focus', () => styleHist = false); $(sel).addEventListener('blur', () => syncStylebar()); });
   $('#sb-dup').onclick = duplicateSelected;
@@ -975,6 +1061,8 @@ pagesEl.addEventListener('pointerdown', e => {
   if (act) { pageAction(p, act.dataset.act); return; }
   if (!e.target.closest('.page') || p.deleted) return;
   const pt = pagePoint(p, e);
+  const gd = e.target.closest('.guide');
+  if (gd) { e.preventDefault(); if (S.editing) commitEditing(); gd.classList.add('drag'); gesture = { kind: 'guide', p, gid: gd.dataset.gid }; return; }
   const handle = e.target.closest('.handle');
   const objEl = e.target.closest('.obj');
   const o = objEl && objById(objEl.dataset.id);
@@ -982,7 +1070,14 @@ pagesEl.addEventListener('pointerdown', e => {
   if (handle && o) {
     e.preventDefault(); e.stopPropagation();
     if (handle.classList.contains('h-del')) { deleteSelected(); return; }
-    gesture = { kind: 'resize', p, o, start: pt, orig: JSON.parse(JSON.stringify(o)), moved: false, elW: objEl.offsetWidth };
+    if (handle.classList.contains('h-rot')) {
+      const r = objEl.getBoundingClientRect(), pr = p.pageEl.getBoundingClientRect();
+      const c = [r.left + r.width / 2 - pr.left, r.top + r.height / 2 - pr.top];
+      const { w, h } = objSize(o, p.vp);
+      gesture = { kind: 'rotate', p, o, el: objEl, c, a0: Math.atan2(pt[1] - c[1], pt[0] - c[0]), d0: dispAngle(o, p.vp), cu: local2user(o, w / 2, h / 2), w, h, orig: JSON.parse(JSON.stringify(o)), moved: false };
+      return;
+    }
+    gesture = { kind: 'resize', p, o, start: pt, orig: JSON.parse(JSON.stringify(o)), moved: false, elW: objEl.offsetWidth, box: screenBox(p, objEl) };
     return;
   }
   if (o && S.editing === o.id) return; // let the caret work
@@ -991,7 +1086,7 @@ pagesEl.addEventListener('pointerdown', e => {
     e.preventDefault();
     if (S.editing) commitEditing();
     const wasSel = S.selected === o.id; select(o.id);
-    gesture = { kind: 'move', p, o, start: pt, orig: JSON.parse(JSON.stringify(o)), moved: false, wasSel };
+    gesture = { kind: 'move', p, o, start: pt, orig: JSON.parse(JSON.stringify(o)), moved: false, wasSel, box: o.type !== 'path' ? screenBox(p, objEl) : null };
     return;
   }
   if (S.editing) { commitEditing(); if (S.tool !== 'edittext') return; }
@@ -1008,7 +1103,8 @@ pagesEl.addEventListener('pointerdown', e => {
     gesture.svg = svg; gesture.pl = pl;
   } else {
     const box = document.createElement('div'); box.className = 'preview-box'; p.overlay.appendChild(box);
-    gesture = { kind: 'box', p, start: pt, box, cur: pt };
+    const sp = e.altKey ? pt : snapPoint(p, pt);
+    gesture = { kind: 'box', p, start: sp, box, cur: sp };
   }
 });
 window.addEventListener('pointermove', e => {
@@ -1016,17 +1112,32 @@ window.addEventListener('pointermove', e => {
   const g = gesture, p = g.p, pt = pagePoint(p, e), vp = p.vp;
   if (g.kind === 'tap') { if (Math.hypot(pt[0] - g.start[0], pt[1] - g.start[1]) > 8) g.cancel = true; return; }
   e.preventDefault();
+  if (g.kind === 'guide') {
+    const gd = S.guides.find(q => q.id === g.gid); if (!gd) return;
+    gd.pos = (gd.axis === 'x' ? pt[0] : pt[1]) / vp.scale; g.out = pt[0] < -12 || pt[1] < -12 || pt[0] > vp.width + 12 || pt[1] > vp.height + 12;
+    S.pages.forEach(renderGuides); return;
+  }
+  if (g.kind === 'rotate') {
+    if (!g.moved) { g.moved = true; S.history.push(snap(S.objs.map(x => x === g.o ? g.orig : x))); S.future = []; updUndo(); }
+    let d = g.d0 + (Math.atan2(pt[1] - g.c[1], pt[0] - g.c[0]) - g.a0) * 180 / Math.PI;
+    if (e.shiftKey) d = Math.round(d / 15) * 15; else { const n = Math.round(d / 45) * 45; if (Math.abs(d - n) < 4) d = n; }
+    setDispAngle(g.o, d, { cu: g.cu, w: g.w, h: g.h });
+    positionEl(g.el, g.o, vp); $('#sb-ang').value = Math.round(normAng(d) * 10) / 10; return;
+  }
   if (g.kind === 'move') {
     const dx = pt[0] - g.start[0], dy = pt[1] - g.start[1];
     if (!g.moved && Math.hypot(dx, dy) < 4) return;
-    if (!g.moved) { g.moved = true; S.history.push(JSON.stringify({ objs: S.objs.map(x => x === g.o ? g.orig : x), pages: S.pages.map(q => [q.rot, q.deleted]) })); S.future = []; updUndo(); }
-    const [ux, uy] = screenDelta2user(vp, dx, dy);
+    if (!g.moved) { g.moved = true; S.history.push(snap(S.objs.map(x => x === g.o ? g.orig : x))); S.future = []; updUndo(); }
+    let sdx = dx, sdy = dy;
+    if (g.box && !e.altKey) [sdx, sdy] = snapDelta(p, g.box, dx, dy, 'move');
+    const [ux, uy] = screenDelta2user(vp, sdx, sdy);
     if (g.o.type === 'path') g.o.pts = g.orig.pts.map(([x, y]) => [x + ux, y + uy]);
     else { g.o.x = g.orig.x + ux; g.o.y = g.orig.y + uy; }
     if (g.o.type === 'path') renderObjs(p); else positionEl(elOf(g.o), g.o, vp);
   } else if (g.kind === 'resize') {
-    const dx = pt[0] - g.start[0], dy = pt[1] - g.start[1];
-    if (!g.moved) { g.moved = true; S.history.push(JSON.stringify({ objs: S.objs.map(x => x === g.o ? g.orig : x), pages: S.pages.map(q => [q.rot, q.deleted]) })); S.future = []; updUndo(); }
+    let dx = pt[0] - g.start[0], dy = pt[1] - g.start[1];
+    if (!g.moved) { g.moved = true; S.history.push(snap(S.objs.map(x => x === g.o ? g.orig : x))); S.future = []; updUndo(); }
+    if (g.box && !e.altKey && Math.abs(dispAngle(g.o, vp)) < 0.01) [dx, dy] = snapDelta(p, g.box, dx, dy, 'resize');
     const a = ((vp.rotation - g.o.rot) % 360 + 360) % 360 * Math.PI / 180;
     const lx = (dx * Math.cos(a) + dy * Math.sin(a)) / vp.scale, ly = (-dx * Math.sin(a) + dy * Math.cos(a)) / vp.scale;
     if (g.o.type === 'text') {
@@ -1045,7 +1156,8 @@ window.addEventListener('pointermove', e => {
     for (const ce of evs) { const cp = pagePoint(p, ce); g.screen.push(cp); g.pts.push(vp.convertToPdfPoint(...cp)); }
     g.pl.setAttribute('points', g.screen.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '));
   } else if (g.kind === 'box') {
-    g.cur = pt;
+    g.cur = e.altKey ? pt : snapPoint(p, pt);
+    pt[0] = g.cur[0]; pt[1] = g.cur[1];
     const x = Math.min(g.start[0], pt[0]), y = Math.min(g.start[1], pt[1]);
     Object.assign(g.box.style, { left: x + 'px', top: y + 'px', width: Math.abs(pt[0] - g.start[0]) + 'px', height: Math.abs(pt[1] - g.start[1]) + 'px' });
   }
@@ -1055,11 +1167,13 @@ window.addEventListener('pointercancel', () => { if (gesture && gesture.box) ges
 function endGesture() {
   if (!gesture) return;
   const g = gesture, p = g.p, vp = p.vp; gesture = null;
+  if (g.kind === 'guide') { if (g.out) S.guides = S.guides.filter(q => q.id !== g.gid); saveGrid(); S.pages.forEach(renderGuides); return; }
+  if (g.kind === 'rotate') { if (g.moved) markDirty(); renderObjs(p); return; }
   if (g.kind === 'tap') {
     if (g.cancel) return;
     if (S.tool === 'edittext' && g.tl != null) { editExisting(p, g.tl); return; }
     if (S.tool === 'edittext' && g.tlImg != null) { liftImage(p, g.tlImg); return; }
-    if (S.tool === 'text') { createText(p, g.start); return; }
+    if (S.tool === 'text') { createText(p, snapPoint(p, g.start)); return; }
     select(null); return;
   }
   if (g.kind === 'move') {
@@ -1098,7 +1212,7 @@ function createText(p, pt) {
 }
 function pageAction(p, act) {
   commitEditing();
-  if (act === 'rot') { pushHistory(); p.rot = (p.rot + 90) % 360; layoutPage(p); markDirty(); }
+  if (act === 'rot' || act === 'rotl') { pushHistory(); p.rot = (p.rot + (act === 'rot' ? 90 : 270)) % 360; layoutPage(p); markDirty(); }
   else if (act === 'del') { if (S.pages.filter(q => !q.deleted).length <= 1) return toast(t('errAllDeleted'), true); pushHistory(); p.deleted = true; p.wrap.classList.add('deleted'); select(null); markDirty(); }
   else if (act === 'restore') { pushHistory(); p.deleted = false; p.wrap.classList.remove('deleted'); markDirty(); }
 }
@@ -1380,6 +1494,188 @@ async function liftImage(p, k) {
   finally { loading(false); }
 }
 
+/* ── Object rotation ────────────────────────────────────────────── */
+const normAng = d => { d = ((d % 360) + 540) % 360 - 180; return d === -180 ? 180 : d; };
+const dispAngle = (o, vp) => normAng(vp.rotation - o.rot);
+function objSize(o, vp) {
+  if (o.type === 'text') {
+    const el = elOf(o); if (el) return { w: el.offsetWidth / vp.scale, h: el.offsetHeight / vp.scale };
+    const lines = o.text.split('\n'); return { w: o.size * 0.55 * Math.max(...lines.map(l => l.length)), h: lines.length * o.size * LH };
+  }
+  return { w: o.w, h: o.h };
+}
+// rotate an object so it shows at `d` degrees (clockwise, on screen), keeping its centre fixed
+function setDispAngle(o, d, pre) {
+  const vp = S.pages[o.page].vp; const { w, h } = pre || objSize(o, vp);
+  const cu = pre ? pre.cu : local2user(o, w / 2, h / 2);
+  o.rot = vp.rotation - d; const f = frame(o.rot);
+  o.x = cu[0] - f.rx * w / 2 - f.dx * h / 2; o.y = cu[1] - f.ry * w / 2 - f.dy * h / 2;
+}
+
+/* ── Grid, guides & snapping ───────────────────────────────────── */
+S.grid = { show: false, mm: 10, snap: true, center: false, snapGuides: true };
+S.guides = [];
+try { const g = JSON.parse(localStorage.getItem('onefile-editor-grid') || 'null'); if (g) { Object.assign(S.grid, g.grid || {}); S.guides = Array.isArray(g.guides) ? g.guides : []; } } catch (_) {}
+function saveGrid() { try { localStorage.setItem('onefile-editor-grid', JSON.stringify({ grid: S.grid, guides: S.guides })); } catch (_) {} }
+const SNAP_PX = 7;
+const gridPx = vp => S.grid.mm / MM * vp.scale;
+function renderGrid(p) {
+  if (!p.gridEl) return;
+  p.pageEl.classList.toggle('grid-on', S.grid.show); p.pageEl.classList.toggle('center-on', S.grid.center);
+  const g = gridPx(p.vp), M = g * 5, minor = g >= 4 ? .16 : 0;
+  p.gridEl.style.backgroundImage = `linear-gradient(to right, rgba(108,99,255,.42) 1px, transparent 1px), linear-gradient(to bottom, rgba(108,99,255,.42) 1px, transparent 1px), linear-gradient(to right, rgba(108,99,255,${minor}) 1px, transparent 1px), linear-gradient(to bottom, rgba(108,99,255,${minor}) 1px, transparent 1px)`;
+  p.gridEl.style.backgroundSize = `${M}px ${M}px, ${M}px ${M}px, ${g}px ${g}px, ${g}px ${g}px`;
+}
+function renderGuides(p) {
+  if (!p.guideEl || !p.vp) return;
+  const drag = gesture && gesture.kind === 'guide' ? gesture.gid : null;
+  p.guideEl.innerHTML = S.guides.map(g => `<div class="guide g${g.axis === 'x' ? 'x' : 'y'}${g.id === drag ? ' drag' : ''}" data-gid="${String(g.id).replace(/[^\w-]/g, '')}" style="${g.axis === 'x' ? 'left' : 'top'}:${(+g.pos * p.vp.scale).toFixed(1)}px"></div>`).join('');
+}
+function snapTargets(p) {
+  const vp = p.vp, xs = [], ys = [];
+  if (S.grid.snapGuides) { xs.push(0, vp.width); ys.push(0, vp.height); for (const g of S.guides) (g.axis === 'x' ? xs : ys).push(g.pos * vp.scale); }
+  if (S.grid.center) { xs.push(vp.width / 2); ys.push(vp.height / 2); }
+  return { xs, ys, G: S.grid.show && S.grid.snap ? gridPx(vp) : 0 };
+}
+function nearestSnap(c, lines, G) {
+  let best = null;
+  for (const l of lines) { const d = l - c; if (Math.abs(d) < SNAP_PX && (best === null || Math.abs(d) < Math.abs(best))) best = d; }
+  if (G) { const d = Math.round(c / G) * G - c; if (Math.abs(d) < SNAP_PX && (best === null || Math.abs(d) < Math.abs(best))) best = d; }
+  return best;
+}
+function screenBox(p, el) { const r = el.getBoundingClientRect(), pr = p.pageEl.getBoundingClientRect(); return { l: r.left - pr.left, t: r.top - pr.top, w: r.width, h: r.height }; }
+// magnetic snapping of a box's edges/centre (move) or far edges (resize)
+function snapDelta(p, b, dx, dy, mode) {
+  const T = snapTargets(p);
+  const cand = (start, size, d) => mode === 'move' ? [[start + d, T.G], [start + size / 2 + d, 0], [start + size + d, T.G]] : [[start + size + d, T.G]];
+  let bx = null, by = null;
+  for (const [c, G] of cand(b.l, b.w, dx)) { const s = nearestSnap(c, T.xs, G); if (s !== null && (bx === null || Math.abs(s) < Math.abs(bx))) bx = s; }
+  for (const [c, G] of cand(b.t, b.h, dy)) { const s = nearestSnap(c, T.ys, G); if (s !== null && (by === null || Math.abs(s) < Math.abs(by))) by = s; }
+  return [dx + (bx || 0), dy + (by || 0)];
+}
+function snapPoint(p, pt) { const T = snapTargets(p); const a = nearestSnap(pt[0], T.xs, T.G), b = nearestSnap(pt[1], T.ys, T.G); return [pt[0] + (a || 0), pt[1] + (b || 0)]; }
+function refreshGridUI() {
+  $('#g-show').checked = S.grid.show; $('#g-mm').value = S.grid.mm; $('#g-snap').checked = S.grid.snap;
+  $('#g-center').checked = S.grid.center; $('#g-snapguides').checked = S.grid.snapGuides;
+  $('#btn-grid').classList.toggle('on', S.grid.show || S.guides.length > 0 || S.grid.center);
+}
+function initGrid() {
+  const pop = $('#grid-pop');
+  const place = () => { const r = $('#btn-grid').getBoundingClientRect(); pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = clamp(r.left + r.width / 2 - 145, 8, window.innerWidth - 298) + 'px'; };
+  $('#btn-grid').onclick = () => { pop.hidden = !pop.hidden; if (!pop.hidden) { refreshGridUI(); place(); } };
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('#grid-pop') && !e.target.closest('#btn-grid')) pop.hidden = true; });
+  window.addEventListener('resize', () => { if (!pop.hidden) place(); });
+  const upd = () => { saveGrid(); refreshGridUI(); S.pages.forEach(p => { renderGrid(p); renderGuides(p); }); };
+  $('#g-show').onchange = e => { S.grid.show = e.target.checked; upd(); };
+  $('#g-mm').oninput = e => { const v = parseFloat(e.target.value); if (v >= 1 && v <= 100) { S.grid.mm = v; upd(); } };
+  $('#g-snap').onchange = e => { S.grid.snap = e.target.checked; upd(); };
+  $('#g-center').onchange = e => { S.grid.center = e.target.checked; upd(); };
+  $('#g-snapguides').onchange = e => { S.grid.snapGuides = e.target.checked; upd(); };
+  const addGuide = axis => {
+    const p = mostVisiblePage(); if (!p || !p.vp) return;
+    let pos;
+    if (axis === 'y') { const y = viewer.scrollTop + viewer.clientHeight / 2 - (p.wrap.offsetTop + p.pageEl.offsetTop); pos = clamp(y, 10, p.vp.height - 10) / p.vp.scale; }
+    else pos = p.vp.width / 2 / p.vp.scale;
+    // avoid stacking on an existing guide
+    while (S.guides.some(g => g.axis === axis && Math.abs(g.pos - pos) < 2)) pos += 12;
+    S.guides.push({ id: uid(), axis, pos: +pos.toFixed(2) }); upd();
+  };
+  $('#g-addh').onclick = () => addGuide('y'); $('#g-addv').onclick = () => addGuide('x');
+  $('#g-clear').onclick = () => { S.guides = []; upd(); };
+  refreshGridUI();
+}
+
+/* ── Page setup: size, orientation, rotation ───────────────────── */
+const PAPER = { A3: [841.89, 1190.55], A4: [595.28, 841.89], A5: [419.53, 595.28], B5: [498.9, 708.66], Letter: [612, 792], Legal: [612, 1008] };
+function pageDims(p) { const v = p.pdfPage.view, W = v[2] - v[0], H = v[3] - v[1], sw = ((p.baseRot + p.rot) % 180) !== 0; return { W, H, sw, cw: sw ? H : W, ch: sw ? W : H }; }
+function pageSizeLabel(p) {
+  const { cw, ch } = pageDims(p);
+  for (const [n, [a, b]] of Object.entries(PAPER)) {
+    if (Math.abs(cw - a) < 6 && Math.abs(ch - b) < 6) return n;
+    if (Math.abs(cw - b) < 6 && Math.abs(ch - a) < 6) return n + ' ⇆';
+  }
+  return `${Math.round(cw * MM)}×${Math.round(ch * MM)} mm`;
+}
+async function setBase(bytes, id) {
+  const doc = await loadPdfJs(bytes), old = S.doc;
+  S.doc = doc; S.bytes = bytes; S.baseId = id;
+  for (let i = 0; i < S.pages.length; i++) {
+    const p = S.pages[i]; if (p.task) { try { p.task.cancel(); } catch (_) {} }
+    const pg = await doc.getPage(i + 1); p.pdfPage = pg; p.baseRot = pg.rotate || 0; p.tc = null; p.imgs = null;
+  }
+  try { if (old) old.destroy(); } catch (_) {}
+  layoutAll();
+}
+const PS = { scope: 'one', orient: 'keep', fit: 'fit', page: null };
+function psTargets() { return PS.scope === 'all' ? S.pages.filter(p => !p.deleted) : [PS.page]; }
+function psDims(p) {
+  const d = pageDims(p); let VW = d.cw, VH = d.ch; const size = $('#ps-size').value;
+  if (size === 'custom') { VW = (parseFloat($('#ps-w').value) || 210) / MM; VH = (parseFloat($('#ps-h').value) || 297) / MM; }
+  else if (size !== 'orig') { [VW, VH] = PAPER[size]; if (PS.orient === 'keep' && (d.cw > d.ch) !== (VW > VH)) [VW, VH] = [VH, VW]; }
+  if (PS.orient === 'portrait' && VW > VH) [VW, VH] = [VH, VW];
+  if (PS.orient === 'landscape' && VH > VW) [VW, VH] = [VH, VW];
+  return { ...d, VW, VH };
+}
+function psRefresh() {
+  const p = PS.page; if (!p) return;
+  $('#ps-cur').textContent = t('psCur').replace('{n}', p.i + 1).replace('{size}', pageSizeLabel(p) + ` (${Math.round(pageDims(p).cw * MM)}×${Math.round(pageDims(p).ch * MM)} mm)`);
+  const { VW, VH } = psDims(p), k = 100 / Math.max(VW, VH);
+  $('#ps-prev').style.width = VW * k + 'px'; $('#ps-prev').style.height = VH * k + 'px';
+  $('#ps-custom').hidden = $('#ps-size').value !== 'custom';
+  for (const [id, key] of [['#ps-scope', 'scope'], ['#ps-orient', 'orient'], ['#ps-fit', 'fit']]) $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === PS[key]));
+}
+function openPageSetup() {
+  if (!S.doc) return; commitEditing();
+  PS.page = mostVisiblePage(); $('#ps-size').value = 'orig';
+  const d = pageDims(PS.page); $('#ps-w').value = Math.round(d.cw * MM); $('#ps-h').value = Math.round(d.ch * MM);
+  psRefresh(); $('#pagesetup').classList.add('show');
+}
+function closePageSetup() { $('#pagesetup').classList.remove('show'); }
+function psRotate(delta) {
+  pushHistory();
+  for (const p of psTargets()) { p.rot = (p.rot + delta + 360) % 360; layoutPage(p); }
+  markDirty(); psRefresh();
+}
+async function applyPageSetup() {
+  loading(true, t('psWorking'));
+  try {
+    const pdf = await PDFLib.PDFDocument.load(S.bytes, { ignoreEncryption: true }); const maps = {};
+    for (const p of psTargets()) {
+      const { VW, VH, sw } = psDims(p), page = pdf.getPage(p.i), mb = page.getMediaBox(), W = mb.width, H = mb.height;
+      const [tw, th] = sw ? [VH, VW] : [VW, VH];
+      if (Math.abs(tw - W) < 0.5 && Math.abs(th - H) < 0.5 && !mb.x && !mb.y) continue;
+      const sc = PS.fit === 'fit' ? Math.min(tw / W, th / H) : 1;
+      const tx = -mb.x * sc + (tw - W * sc) / 2, ty = -mb.y * sc + (th - H * sc) / 2;
+      if (Math.abs(sc - 1) > 1e-6) { page.scaleContent(sc, sc); try { page.scaleAnnotations(sc, sc); } catch (_) {} }
+      if (tx || ty) page.translateContent(tx, ty);
+      page.setMediaBox(0, 0, tw, th);
+      for (const fn of ['setCropBox', 'setBleedBox', 'setTrimBox', 'setArtBox']) { try { page[fn](0, 0, tw, th); } catch (_) {} }
+      maps[p.i] = { sc, tx, ty };
+    }
+    if (!Object.keys(maps).length) { closePageSetup(); return; }
+    const bytes = new Uint8Array(await pdf.save());
+    pushHistory();
+    for (const o of S.objs) {
+      const m = maps[o.page]; if (!m) continue;
+      const f = (x, y) => [m.sc * x + m.tx, m.sc * y + m.ty];
+      if (o.type === 'path') { o.pts = o.pts.map(([x, y]) => f(x, y)); o.width *= m.sc; }
+      else { [o.x, o.y] = f(o.x, o.y); if (o.w) o.w *= m.sc; if (o.h) o.h *= m.sc; if (o.size) o.size = +(o.size * m.sc).toFixed(2); if (o.stroke) o.stroke *= m.sc; }
+    }
+    const id = 'b' + uid(); S.bases[id] = bytes;
+    await setBase(bytes, id); markDirty(); closePageSetup();
+  } catch (e) { console.error(e); toast(t('errSave') + (e.message || e), true); }
+  finally { loading(false); }
+}
+function initPageSetup() {
+  $('#btn-pagesetup').onclick = openPageSetup;
+  $('#ps-close').onclick = closePageSetup; $('#ps-cancel').onclick = closePageSetup;
+  $('#pagesetup').addEventListener('pointerdown', e => { if (e.target.id === 'pagesetup') closePageSetup(); });
+  for (const [id, key] of [['#ps-scope', 'scope'], ['#ps-orient', 'orient'], ['#ps-fit', 'fit']]) $(id).onclick = e => { const b = e.target.closest('button'); if (b) { PS[key] = b.dataset.v; psRefresh(); } };
+  $('#ps-size').onchange = psRefresh; $('#ps-w').oninput = psRefresh; $('#ps-h').oninput = psRefresh;
+  $('#ps-rotl').onclick = () => psRotate(-90); $('#ps-rotr').onclick = () => psRotate(90);
+  $('#ps-apply').onclick = applyPageSetup;
+}
+
 /* ── Zoom ───────────────────────────────────────────────────────── */
 function setZoom(z, anchor) {
   commitEditing();
@@ -1511,7 +1807,7 @@ function wire() {
     else if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); savePdf(); }
     else if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateSelected(); }
     else if ((e.key === 'Delete' || e.key === 'Backspace') && S.selected) { e.preventDefault(); deleteSelected(); }
-    else if (e.key === 'Escape') { select(null); $('#manifesto').classList.remove('show'); }
+    else if (e.key === 'Escape') { select(null); $('#manifesto').classList.remove('show'); closePageSetup(); $('#grid-pop').hidden = true; }
     else if (e.key === 'Enter' && S.selected) { const o = objById(S.selected); if (o.type === 'text') { e.preventDefault(); startEditing(o); } else if (o.type === 'image') { e.preventDefault(); openImageEditor(o); } }
     else if (S.selected && e.key.startsWith('Arrow')) {
       const o = objById(S.selected), vp = S.pages[o.page].vp, st = e.shiftKey ? 10 : 1;
@@ -1527,7 +1823,7 @@ function wire() {
 }
 
 (async function boot() {
-  wire(); initStylebar(); initImageEditor(); applyI18n();
+  wire(); initStylebar(); initImageEditor(); initGrid(); initPageSetup(); applyI18n();
   if (/^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) {
     const ob = $('#btn-offline'); ob.hidden = false;
     ob.addEventListener('click', () => toast(t('offlineToast')));

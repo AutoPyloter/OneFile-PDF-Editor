@@ -42,7 +42,9 @@ It knows its place. When you need it, it instantly materializes, working entirel
 | 🖍 **Highlight** | Real "multiply" highlighter; text underneath stays readable. |
 | ▭ **Box** | Frames and outlines. |
 | 🩹 **Whiteout** | Cover anything you don't want to show. |
-| 📄 **Pages** | Rotate or delete pages. |
+| 🔄 **Rotate anything** | Text, images and boxes get a round rotation handle (snaps to 45°, Shift = 15° steps) and an exact angle field. |
+| 📐 **Page Setup** | Change page size (A3, A4, A5, B5, Letter, Legal or custom mm), portrait / landscape, fit-to-page or center without scaling — for one page or all. Rotate pages left / right, delete pages. Fully undoable. |
+| 📏 **Grid & guides** | Adjustable grid (mm), draggable pink guides, page center lines, and magnetic snapping to grid, guides, edges and centers (hold Alt to disable while dragging). |
 | ↩️ **Undo / Redo** | Unlimited-feeling history (150 steps), keyboard shortcuts, arrow-key nudging, duplicate. |
 
 - **100% Offline:** Libraries *and* fonts are packed into a single `index.html` (~3.5 MB). No CDN, no dependencies.
@@ -121,7 +123,9 @@ Haddini bilir. Ona ihtiyacınız olduğunda anında belirir, işlemcide ışık 
 | 🖍 **Vurgula** | Gerçek "multiply" fosforlu kalem; altındaki yazı okunur kalır. |
 | ▭ **Kutu** | Çerçeve ve işaretleme. |
 | 🩹 **Beyazlat** | Görünmesini istemediğiniz yeri kapatın. |
-| 📄 **Sayfalar** | Sayfa döndürme ve silme. |
+| 🔄 **Her şeyi döndür** | Metin, resim ve kutularda yuvarlak döndürme tutamacı (45°'ye yapışır, Shift ile 15°'lik adımlar) ve tam açı kutusu. |
+| 📐 **Sayfa Düzeni** | Sayfa boyutu (A3, A4, A5, B5, Letter, Legal ya da özel mm), dikey / yatay, sayfaya sığdır ya da ölçeklemeden ortala — tek sayfaya veya hepsine. Sayfaları sola / sağa döndürme, silme. Tamamen geri alınabilir. |
+| 📏 **Izgara ve kılavuzlar** | Ayarlanabilir ızgara (mm), sürüklenebilir pembe kılavuzlar, sayfa orta çizgileri; ızgaraya, kılavuzlara, kenarlara ve merkezlere mıknatıslı yapışma (sürüklerken Alt ile kapatılır). |
 | ↩️ **Geri Al / Yinele** | 150 adımlık geçmiş, klavye kısayolları, ok tuşlarıyla kaydırma, çoğaltma. |
 
 - **%100 Çevrimdışı:** Kütüphaneler *ve* fontlar tek bir `index.html` dosyasının (~3,5 MB) içinde. CDN yok, bağımlılık yok.
