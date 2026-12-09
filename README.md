@@ -33,9 +33,11 @@ It knows its place. When you need it, it instantly materializes, working entirel
 
 | Tool | What it does |
 |---|---|
-| ✍️ **Edit Text** | Tap any existing text in the PDF. It becomes editable in place — font family, weight, size and color are detected automatically, and the background color is sampled so the old text disappears cleanly. |
+| ✍️ **Edit (text)** | Tap any existing text in the PDF. It becomes editable in place — font family, weight, size and color are detected automatically, and the background color is sampled so the old text disappears cleanly. |
 | 🔤 **Add Text** | Multi-line text with Sans / Serif / Mono fonts (Arial-, Times- and Courier-compatible), bold, any size, any color. |
-| 🖼 **Image** | PNG / JPG / WEBP / anything your browser can open. Drag-and-drop onto a page or paste with Ctrl+V. Phone photos keep their correct orientation. |
+| 🖼 **Image** | PNG / JPG / WEBP / anything your browser can open. Drag-and-drop onto a page or paste with Ctrl+V. Phone photos keep their correct orientation. Resize by handle or exact millimetres; replace in place. |
+| 🎨 **Image Editor** | **Crop**, rotate ±90° or any angle, **flip** horizontally / vertically, brightness / contrast / saturation, effects (grayscale, sepia, negative, document B&W, vivid, warm, cool) and **remove white background** — perfect for photos of signatures and stamps. Non-destructive: reopen to tweak, *Reset* to go back. |
+| 🖼➜✏️ **Edit images already in the PDF** | In *Edit* mode, images inside the PDF get a green frame. Tap one and it becomes an editable image (the original is covered), ready for the image editor. |
 | ✒️ **Draw / Sign** | Freehand ink with mouse, pen or finger — perfect for signatures. |
 | 🖍 **Highlight** | Real "multiply" highlighter; text underneath stays readable. |
 | ▭ **Box** | Frames and outlines. |
@@ -60,7 +62,7 @@ It knows its place. When you need it, it instantly materializes, working entirel
 On the site, the **⬇ Offline Download** button in the header saves the very same single file as `OneFile-PDF-Editor.html` — keep it forever, no internet needed.
 
 #### ⌨️ Shortcuts
-`Ctrl+Z` undo · `Ctrl+Y` / `Ctrl+Shift+Z` redo · `Ctrl+S` save · `Ctrl+D` duplicate · `Del` delete · `Enter` edit selected text · `Esc` finish / deselect · arrows nudge (Shift = ×10) · `Ctrl+Wheel` zoom
+`Ctrl+Z` undo · `Ctrl+Y` / `Ctrl+Shift+Z` redo · `Ctrl+S` save · `Ctrl+D` duplicate · `Del` delete · `Enter` edit selected text / image · `Esc` finish / deselect · arrows nudge (Shift = ×10) · `Ctrl+Wheel` zoom
 
 #### ℹ️ An honest note on "Edit Text"
 PDF is a printing format, not a word-processing format. Like every browser-based editor, OneFile edits text by **covering the original with a background-colored patch and writing the new text on top**, in the same position and style. Visually the result is clean, but the original characters remain inside the file underneath the patch. If you must *truly remove* sensitive information (redaction), don't rely on this — use a dedicated redaction tool or print-to-PDF/flatten the result.
@@ -110,9 +112,11 @@ Haddini bilir. Ona ihtiyacınız olduğunda anında belirir, işlemcide ışık 
 
 | Araç | Ne yapar |
 |---|---|
-| ✍️ **Metni Düzenle** | PDF'teki mevcut yazıya dokunun; olduğu yerde düzenlenebilir hâle gelir. Yazı tipi, kalınlık, boyut ve renk otomatik algılanır; arka plan rengi örneklenir, eski yazı temizce kaybolur. |
+| ✍️ **Düzenle (metin)** | PDF'teki mevcut yazıya dokunun; olduğu yerde düzenlenebilir hâle gelir. Yazı tipi, kalınlık, boyut ve renk otomatik algılanır; arka plan rengi örneklenir, eski yazı temizce kaybolur. |
 | 🔤 **Metin Ekle** | Çok satırlı metin; Sans / Serif / Mono (Arial, Times, Courier uyumlu), kalın, istediğiniz boyut ve renk. |
-| 🖼 **Resim** | PNG / JPG / WEBP… Sayfaya sürükleyip bırakın ya da Ctrl+V ile yapıştırın. Telefon fotoğrafları doğru yönde kalır. |
+| 🖼 **Resim** | PNG / JPG / WEBP… Sayfaya sürükleyip bırakın ya da Ctrl+V ile yapıştırın. Telefon fotoğrafları doğru yönde kalır. Tutamaçla ya da milimetre cinsinden boyutlandırın, yerinde değiştirin. |
+| 🎨 **Resim Düzenleyici** | **Kırpma**, ±90° ya da serbest açıyla döndürme, yatay / dikey **yansıtma**, parlaklık / kontrast / doygunluk, efektler (siyah-beyaz, sepya, negatif, belge, canlı, sıcak, soğuk) ve **beyaz arka planı silme** — imza ve kaşe fotoğrafları için birebir. Tahribatsızdır: tekrar açıp ayarlayın, *Sıfırla* ile orijinale dönün. |
+| 🖼➜✏️ **PDF'teki resimleri düzenle** | *Düzenle* modunda PDF'in içindeki resimler yeşil çerçeveyle işaretlenir. Birine dokunun; düzenlenebilir bir resme dönüşür (orijinalin üstü kapatılır) ve resim düzenleyici açılır. |
 | ✒️ **Çizim / İmza** | Fare, kalem ya da parmakla serbest çizim — imza için birebir. |
 | 🖍 **Vurgula** | Gerçek "multiply" fosforlu kalem; altındaki yazı okunur kalır. |
 | ▭ **Kutu** | Çerçeve ve işaretleme. |
