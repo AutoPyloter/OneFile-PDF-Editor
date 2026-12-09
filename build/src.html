@@ -67,6 +67,11 @@
     .logo-sub { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); border: 1px solid var(--border); padding: .12rem .4rem; border-radius: 99px; margin-left: .15rem; }
     .creator-badge { display: inline-flex; align-items: center; gap: .3rem; font-size: .7rem; color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 99px; padding: .2rem .55rem; white-space: nowrap; }
     .creator-badge:hover { color: var(--text); border-color: var(--accent); }
+    .offline-btn { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; border: 1px solid var(--border); border-radius: 99px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .15s, background .15s, border-color .15s; }
+    .offline-btn svg { color: var(--accent2); transition: transform .2s; }
+    .offline-btn:hover { color: #fff; background: var(--surface2); border-color: rgba(108,99,255,.45); }
+    .offline-btn:hover svg { transform: translateY(2px); }
+    @media (max-width: 640px) { .offline-btn { padding: .45rem; } }
     .header-actions { margin-left: auto; display: flex; align-items: center; gap: .45rem; }
     .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .85rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: .82rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, transform .1s; }
     .btn:hover:not(:disabled) { background: var(--surface2); border-color: rgba(108,99,255,.4); }
@@ -205,6 +210,10 @@
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
       A. Özcan
     </a>
+    <a id="btn-offline" class="offline-btn" href="index.html" download="OneFile-PDF-Editor.html" data-i18n-title="offlineTitle" title="Tamamen çevrimdışı çalışan tek dosyayı indir" hidden>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span class="hide-sm" data-i18n="offlineBtn">Çevrimdışı İndir</span>
+    </a>
     <div class="header-actions">
       <button id="btn-open" class="btn btn-primary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -319,6 +328,7 @@ const LH = 1.2; // line-height used both on screen and in the PDF
 /* ── i18n ───────────────────────────────────────────────────────── */
 const I18N = {
   tr: {
+    offlineBtn: 'Çevrimdışı İndir', offlineTitle: 'Tamamen çevrimdışı çalışan tek dosyayı indir — internet olmadan, çift tıkla açılır', offlineToast: '📦 Tek dosya indiriliyor. Çift tıklayın; internet olmadan da çalışır.',
     open: 'PDF Aç', save: 'Kaydet', manifesto: 'Manifesto', blank: 'Boş A4 Belge',
     tSelect: 'Seç', tEditText: 'Metni Düzenle', tText: 'Metin Ekle', tImage: 'Resim', tDraw: 'Çizim / İmza',
     tHl: 'Vurgula', tRect: 'Kutu', tWhite: 'Beyazlat', undo: 'Geri Al', redo: 'Yinele', fit: 'Sığdır',
@@ -369,6 +379,7 @@ const I18N = {
       <p class="sig">İsyankar bir ruhla, insanlık için kodlandı — A. Özcan</p>`
   },
   en: {
+    offlineBtn: 'Offline Download', offlineTitle: 'Download the single self-contained file — works without internet, just double-click', offlineToast: '📦 Downloading the single file. Double-click it; it works with no internet.',
     open: 'Open PDF', save: 'Save', manifesto: 'Manifesto', blank: 'Blank A4',
     tSelect: 'Select', tEditText: 'Edit Text', tText: 'Add Text', tImage: 'Image', tDraw: 'Draw / Sign',
     tHl: 'Highlight', tRect: 'Box', tWhite: 'Whiteout', undo: 'Undo', redo: 'Redo', fit: 'Fit',
@@ -1149,6 +1160,10 @@ function wire() {
 
 (async function boot() {
   wire(); initStylebar(); applyI18n();
+  if (/^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) {
+    const ob = $('#btn-offline'); ob.hidden = false;
+    ob.addEventListener('click', () => toast(t('offlineToast')));
+  }
   loading(true, t('starting'));
   try { await initFonts(); } catch (e) { console.error(e); }
   loading(false);

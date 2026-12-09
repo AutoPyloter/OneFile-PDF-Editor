@@ -57,6 +57,7 @@ It knows its place. When you need it, it instantly materializes, working entirel
 4. Hit **Save**. The edited PDF lands in your downloads folder — and nowhere else.
 
 **Quick Access:** You can also use it online via GitHub Pages: [https://autopyloter.github.io/OneFile-PDF-Editor/](https://autopyloter.github.io/OneFile-PDF-Editor/) (still 100% client-side).
+On the site, the **⬇ Offline Download** button in the header saves the very same single file as `OneFile-PDF-Editor.html` — keep it forever, no internet needed.
 
 #### ⌨️ Shortcuts
 `Ctrl+Z` undo · `Ctrl+Y` / `Ctrl+Shift+Z` redo · `Ctrl+S` save · `Ctrl+D` duplicate · `Del` delete · `Enter` edit selected text · `Esc` finish / deselect · arrows nudge (Shift = ×10) · `Ctrl+Wheel` zoom
@@ -133,6 +134,7 @@ Haddini bilir. Ona ihtiyacınız olduğunda anında belirir, işlemcide ışık 
 4. **Kaydet**'e basın. Düzenlenmiş PDF indirilenler klasörünüze düşer — başka hiçbir yere değil.
 
 **Hızlı Erişim:** İndirmeden GitHub Pages üzerinden de kullanabilirsiniz: [https://autopyloter.github.io/OneFile-PDF-Editor/](https://autopyloter.github.io/OneFile-PDF-Editor/) (yine %100 istemci tarafında çalışır).
+Sitedeki **⬇ Çevrimdışı İndir** düğmesi aynı tek dosyayı `OneFile-PDF-Editor.html` olarak indirir — sonsuza kadar saklayın, internet gerekmez.
 
 #### ℹ️ "Metni Düzenle" hakkında dürüst bir not
 PDF bir baskı formatıdır, kelime işlemci formatı değil. Tarayıcıda çalışan bütün editörler gibi OneFile da metni **orijinalin üzerine arka plan renginde bir yama koyup yeni metni aynı yere, aynı stilde yazarak** düzenler. Görsel sonuç temizdir; ancak orijinal karakterler yamanın altında dosyanın içinde durmaya devam eder. Hassas bir bilgiyi *gerçekten yok etmeniz* (karartma/redaksiyon) gerekiyorsa buna güvenmeyin — özel bir redaksiyon aracı kullanın ya da sonucu "PDF olarak yazdır" ile düzleştirin.
