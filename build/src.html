@@ -12,6 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>OneFile PDF Editor | Privacy-First Offline PDF Editor</title>
+  <meta name="claude:search" content="A single-file, fully offline PDF editor that runs in the browser. Open a PDF, tap existing text to change it, add text, images, freehand signatures, highlights, boxes and whiteout, rotate or delete pages, then save. Dark purple interface in Turkish and English, similar to online PDF editors but with no upload or account." />
   <meta name="description" content="Edit PDFs completely offline in your browser: edit existing text, add text, images, drawings, highlights and whiteout. No uploads, no account, no watermark." />
   <meta name="author" content="AutoPyloter" />
   <meta name="theme-color" content="#0f1117" />
@@ -1066,9 +1067,17 @@ async function savePdf() {
     pdf.setProducer('OneFile PDF Editor — github.com/AutoPyloter'); pdf.setModificationDate(new Date());
     const out = await pdf.save();
     const fname = S.name.replace(/\.pdf$/i, '') + t('suffix') + '.pdf';
-    const url = URL.createObjectURL(new Blob([out], { type: 'application/pdf' }));
-    const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    const blob = new Blob([out], { type: 'application/pdf' });
+    // Hosted inside claude.ai the frame cannot download directly: use the host's save API when present.
+    const host = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads').catch(() => null) : null;
+    if (host) {
+      try { await host.save({ filename: fname, data: blob }); }
+      catch (err) { if (err && err.code === 'declined') return; throw new Error(err && err.message || err); }
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
     S.dirty = false;
     toast(dropped ? t('glyphWarn') : t('saved'), dropped);
   } catch (e) { console.error(e); toast(t('errSave') + (e.message || e), true); }
@@ -1080,7 +1089,7 @@ function pickPdf() { $('#pdf-input').click(); }
 async function handlePdfFile(f) {
   if (!f) return;
   if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return toast(t('notPdf'), true);
-  if (S.dirty && !confirm(t('unsaved'))) return;
+  if (S.dirty && !window.claude) { let ok = true; try { ok = confirm(t('unsaved')); } catch (_) {} if (!ok) return; }
   await openPdf(new Uint8Array(await f.arrayBuffer()), f.name);
 }
 function wire() {
