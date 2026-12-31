@@ -1,0 +1,13 @@
+{
+  "name": "onefile-pdf-editor-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android Capacitor wrapper for OneFile PDF Editor",
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2"
+  }
+}

@@ -16,6 +16,12 @@
   <meta name="description" content="Edit PDFs completely offline in your browser: edit existing text, add text, images, drawings, highlights and whiteout. No uploads, no account, no watermark." />
   <meta name="author" content="AutoPyloter" />
   <meta name="theme-color" content="#0f1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OneFile PDF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <meta property="og:title" content="OneFile PDF Editor — Zero Cloud. Zero Install." />
   <meta property="og:description" content="Edit PDFs completely offline in your browser. No uploads, no server, 100% private." />
 
@@ -290,6 +296,10 @@
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span class="hide-sm" data-i18n="offlineBtn">Çevrimdışı İndir</span>
     </a>
+    <button id="btn-install-pwa" class="offline-btn" type="button" data-i18n-title="installTitle" title="Uygulamayı ana ekrana / cihaza kur (çevrimdışı tam ekran)" hidden>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><rect x="4" y="18" width="16" height="3" rx="1"/></svg>
+      <span class="hide-sm" data-i18n="installBtn">Uygulamayı Kur</span>
+    </button>
     <div class="header-actions">
       <button id="btn-open" class="btn btn-primary">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -548,6 +558,7 @@ const I18N = {
     ieLifting: 'Resim alınıyor…', ieWorking: 'Resim işleniyor…',
     pNone: 'Orijinal', pGray: 'Siyah-Beyaz', pSepia: 'Sepya', pInvert: 'Negatif', pBw: 'Belge', pVivid: 'Canlı', pWarm: 'Sıcak', pCool: 'Soğuk',
     offlineBtn: 'Çevrimdışı İndir', offlineTitle: 'Tamamen çevrimdışı çalışan tek dosyayı indir — internet olmadan, çift tıkla açılır', offlineToast: '📦 Tek dosya indiriliyor. Çift tıklayın; internet olmadan da çalışır.',
+    installBtn: 'Uygulamayı Kur', installTitle: 'Tam ekran çevrimdışı uygulama olarak ana ekrana kur', installIosHint: '📱 iPhone/iPad: Safari alt menüsünden Paylaş (↑) → "Ana Ekrana Ekle" seçin.', installedToast: '✅ OneFile PDF Editor cihazınıza kuruldu — artık internetsiz açabilirsiniz.',
     open: 'PDF Aç', save: 'Kaydet', manifesto: 'Manifesto', blank: 'Boş A4 Belge',
     tSelect: 'Seç', tEditText: 'Düzenle', tText: 'Metin Ekle', tImage: 'Resim', tDraw: 'Çizim / İmza',
     tHl: 'Vurgula', tRect: 'Kutu', tWhite: 'Beyazlat', undo: 'Geri Al', redo: 'Yinele', fit: 'Sığdır',
@@ -611,6 +622,7 @@ const I18N = {
     ieLifting: 'Grabbing image…', ieWorking: 'Processing image…',
     pNone: 'Original', pGray: 'Grayscale', pSepia: 'Sepia', pInvert: 'Negative', pBw: 'Document', pVivid: 'Vivid', pWarm: 'Warm', pCool: 'Cool',
     offlineBtn: 'Offline Download', offlineTitle: 'Download the single self-contained file — works without internet, just double-click', offlineToast: '📦 Downloading the single file. Double-click it; it works with no internet.',
+    installBtn: 'Install App', installTitle: 'Install as a full-screen offline app on your device', installIosHint: '📱 iPhone/iPad: tap Safari Share (↑) → "Add to Home Screen".', installedToast: '✅ OneFile PDF Editor installed — now works fully offline.',
     open: 'Open PDF', save: 'Save', manifesto: 'Manifesto', blank: 'Blank A4',
     tSelect: 'Select', tEditText: 'Edit', tText: 'Add Text', tImage: 'Image', tDraw: 'Draw / Sign',
     tHl: 'Highlight', tRect: 'Box', tWhite: 'Whiteout', undo: 'Undo', redo: 'Redo', fit: 'Fit',
@@ -1802,6 +1814,19 @@ async function savePdf() {
     if (host) {
       try { await host.save({ filename: fname, data: blob }); }
       catch (err) { if (err && err.code === 'declined') return; throw new Error(err && err.message || err); }
+    } else if (window.OneFileNative && typeof window.OneFileNative.beginSavePdf === 'function') {
+      const nb = window.OneFileNative;
+      nb.beginSavePdf(fname);
+      const CHUNK = 512 * 1024;
+      for (let off = 0; off < out.length; off += CHUNK) {
+        const slice = out.subarray(off, Math.min(off + CHUNK, out.length));
+        let bin = '';
+        for (let i = 0; i < slice.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, slice.subarray(i, i + 0x8000));
+        }
+        nb.appendSavePdfChunk(btoa(bin));
+      }
+      nb.finishSavePdf();
     } else {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
@@ -1883,13 +1908,85 @@ function wire() {
 
 (async function boot() {
   wire(); initStylebar(); initImageEditor(); initGrid(); initPageSetup(); applyI18n();
-  if (/^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) {
+  const isNativeApp = Boolean(window.OneFileNative);
+  if (/^https?:$/.test(location.protocol) && !(window.claude && window.claude.use) && !isNativeApp) {
     const ob = $('#btn-offline'); ob.hidden = false;
     ob.addEventListener('click', () => toast(t('offlineToast')));
   }
+
+  // PWA Service Worker + Uygulamayı Kur (Android/Desktop Chrome & iOS Safari)
+  const installBtn = $('#btn-install-pwa');
+  let deferredPwaPrompt = null;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (!isNativeApp && !isStandalone && /^https?:$/.test(location.protocol) && !(window.claude && window.claude.use)) {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      if (installBtn) installBtn.hidden = false;
+    });
+    if (isIOS && installBtn) {
+      installBtn.hidden = false;
+    }
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPwaPrompt) {
+          deferredPwaPrompt.prompt();
+          const choice = await deferredPwaPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') toast(t('installedToast'));
+          deferredPwaPrompt = null;
+          installBtn.hidden = true;
+        } else if (isIOS) {
+          toast(t('installIosHint'));
+        }
+      });
+    }
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      if (installBtn) installBtn.hidden = true;
+      toast(t('installedToast'));
+    });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    }
+  }
+
+  // Android APK: WhatsApp / Dosyalar'dan "Birlikte Aç" ile gelen PDF'i doğrudan aç
+  let nativeOpening = false;
+  async function checkNativePdf() {
+    const nb = window.OneFileNative;
+    if (!nb || nativeOpening || !nb.hasPendingPdf || !nb.hasPendingPdf()) return;
+    nativeOpening = true;
+    try {
+      const fname = nb.getPendingPdfName() || 'document.pdf';
+      const total = Number(nb.getPendingPdfSize()) || 0;
+      if (total <= 0) { nb.clearPendingPdf(); return; }
+      loading(true, t('loading'));
+      const bytes = new Uint8Array(total);
+      const CHUNK = 2 * 1024 * 1024;
+      let off = 0;
+      while (off < total) {
+        const b64 = nb.readPendingPdfChunk(off, Math.min(CHUNK, total - off));
+        if (!b64) break;
+        const bin = atob(b64);
+        for (let i = 0; i < bin.length; i++) bytes[off + i] = bin.charCodeAt(i);
+        off += bin.length;
+      }
+      nb.clearPendingPdf();
+      await openPdf(bytes, fname);
+    } catch (e) {
+      console.error(e); toast(t('errOpen'), true);
+    } finally {
+      loading(false); nativeOpening = false;
+    }
+  }
+  window.addEventListener('onefile-native-pdf', () => checkNativePdf());
+
   loading(true, t('starting'));
   try { await initFonts(); } catch (e) { console.error(e); }
   loading(false);
+  checkNativePdf();
 })();
 </script>
 </body>

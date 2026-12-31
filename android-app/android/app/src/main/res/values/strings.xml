@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OneFile PDF Editor</string>
+    <string name="title_activity_main">OneFile PDF Editor</string>
+    <string name="package_name">com.autopyloter.onefilepdfeditor</string>
+    <string name="custom_url_scheme">com.autopyloter.onefilepdfeditor</string>
+</resources>

@@ -2,3 +2,9 @@ build/vendor/
 build/tmp/
 node_modules/
 .DS_Store
+
+android-app/node_modules/
+android-app/www/
+android-app/android/app/src/main/assets/public/
+android-app/android/app/build/
+android-app/android/.gradle/

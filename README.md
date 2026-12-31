@@ -60,7 +60,8 @@ It knows its place. When you need it, it instantly materializes, working entirel
 3. Drop your PDF, pick a tool, edit.
 4. Hit **Save**. The edited PDF lands in your downloads folder — and nowhere else.
 
-**Quick Access:** You can also use it online via GitHub Pages: [https://autopyloter.github.io/OneFile-PDF-Editor/](https://autopyloter.github.io/OneFile-PDF-Editor/) (still 100% client-side).
+**Quick Access (Web & Offline PWA):** [https://autopyloter.github.io/OneFile-PDF-Editor/](https://autopyloter.github.io/OneFile-PDF-Editor/) (still 100% client-side — tap **Install App** in the header to install as a full-screen offline PWA on Android, iOS, or Desktop).  
+**Android APK (Direct Download):** [OneFilePDFEditor.apk](https://github.com/AutoPyloter/OneFile-PDF-Editor/releases/latest/download/OneFilePDFEditor.apk) (full-screen offline app with **Open With** support from WhatsApp & Files).  
 On the site, the **⬇ Offline Download** button in the header saves the very same single file as `OneFile-PDF-Editor.html` — keep it forever, no internet needed.
 
 #### ⌨️ Shortcuts
